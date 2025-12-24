@@ -5,18 +5,59 @@
     box-sizing: border-box;
 }
 
+/* Adelia font */
+@font-face {
+    font-family: 'Adelia';
+    src: url('fonts/adelia.woff2') format('woff2'),
+         url('fonts/adelia.otf') format('opentype'),
+         url('fonts/adelia.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Dreaming Outloud font */
+@font-face {
+    font-family: 'Dreaming Outloud';
+    src: url('fonts/dreaming-outloud-pro-regular.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
 body {
-    font-family: 'Cormorant Garamond', serif;
-    background-color: #9db09a;
-    background-image: url('wedding-background.jpg');
-    background-position: center center;
-    background-size: auto;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+    font-family: 'Dreaming Outloud', cursive;
+    background-color: #c9d9c1;
     color: #2c2c2c;
     line-height: 1.6;
     overflow-x: hidden;
     min-height: 100vh;
+}
+
+/* Fixed full-page background layer */
+.page-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('LOTR-trans.png');
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: contain; /* desktop/tablet default */
+    z-index: -2; /* behind body pseudo-elements */
+    pointer-events: none;
+}
+
+/* Mobile: ensure background fills the viewport and stays fixed */
+@media (max-width: 768px) {
+    .page-bg {
+        background-size: cover;
+        background-position: center center;
+    }
+    body {
+        min-height: 100svh; /* accounts for mobile browser UI chrome */
+    }
 }
 
 /* Chamomile decorative corners */
@@ -46,7 +87,7 @@ body::after {
 
 /* Typography */
 .couple-names {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Adelia', 'Playfair Display', serif;
     font-size: clamp(3.5rem, 8vw, 6rem);
     font-weight: 400;
     text-align: center;
@@ -110,39 +151,30 @@ body::after {
     position: relative;
     max-width: 700px;
     margin: 0 auto;
+    overflow: hidden; /* ensure lateral ornament is clipped to card */
 }
 
 .elvish-border::before {
     content: '';
     position: absolute;
-    top: 20px;
-    left: 30px;
-    width: 45px;
-    height: 45px;
-    background: url('camomilla.png') no-repeat center;
-    background-size: contain;
-    opacity: 0.4;
-    transform: rotate(-10deg);
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 140px; /* lateral ornament width */
+    background: url('camomilla.png') no-repeat left center;
+    background-size: cover; /* fill the full card height */
+    opacity: 0.4; /* reduced opacity */
 }
 
 .elvish-border::after {
-    content: '';
-    position: absolute;
-    bottom: 20px;
-    right: 30px;
-    width: 40px;
-    height: 40px;
-    background: url('camomilla.png') no-repeat center;
-    background-size: contain;
-    opacity: 0.4;
-    transform: rotate(15deg);
+    content: none; /* remove right-side ornament */
 }
 
 .elvish-ornament {
     font-size: 1.2rem;
     color: #4a5d47;
     margin: 1.5rem 0;
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Dreaming Outloud', cursive;
     font-weight: 300;
 }
 
@@ -151,7 +183,7 @@ body::after {
     color: #4a5d47;
     font-style: italic;
     margin-top: 1.5rem;
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Dreaming Outloud', cursive;
     font-weight: 400;
     line-height: 1.8;
 }
@@ -173,7 +205,7 @@ section {
 }
 
 .section-title {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Dreaming Outloud', cursive;
     font-size: 2.2rem;
     text-align: center;
     margin-bottom: 3rem;
@@ -182,6 +214,13 @@ section {
     font-weight: 400;
     letter-spacing: 1px;
     font-style: italic;
+}
+
+/* Use Adelia for card titles */
+.date-card .section-title,
+.rsvp-card .section-title,
+.story-content .section-title {
+    font-family: 'Adelia', 'Dreaming Outloud', cursive;
 }
 
 /* Date Section */
@@ -217,35 +256,40 @@ section {
 
 .date-info {
     display: flex;
-    justify-content: center;
+    flex-direction: column; /* stack items vertically like lines */
     align-items: center;
-    gap: 2rem;
-    margin: 2rem 0;
-    flex-wrap: wrap;
+    gap: 0.2rem; /* very tight spacing between lines */
+    margin: 0.5rem 0; /* smaller vertical spacing around group */
 }
 
 .date-number {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Dreaming Outloud', cursive;
     font-size: 3rem;
     font-weight: 400;
     color: #4a5d47;
+    line-height: 1.1;
+    margin: 0;
 }
 
 .date-month {
     font-size: 2rem;
     color: #4a5d47;
     text-transform: uppercase;
-    letter-spacing: 2px;
-    font-family: 'Playfair Display', serif;
+    letter-spacing: 1px; /* tighter letter spacing */
+    font-family: 'Dreaming Outloud', cursive;
     font-weight: 400;
+    line-height: 1.1;
+    margin: 0;
 }
 .date-year {
     font-size: 3rem;
     color: #4a5d47;
     text-transform: uppercase;
-    letter-spacing: 2px;
-    font-family: 'Playfair Display', serif;
+    letter-spacing: 1px; /* tighter letter spacing */
+    font-family: 'Dreaming Outloud', cursive;
     font-weight: 400;
+    line-height: 1.1;
+    margin: 0;
 }
 
 .date-description {
@@ -254,7 +298,7 @@ section {
     font-style: italic;
     max-width: 400px;
     margin: 0 auto;
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Dreaming Outloud', cursive;
     font-weight: 300;
 }
 
@@ -281,7 +325,7 @@ section {
     font-size: 1.2rem;
     line-height: 1.8;
     color: #4a5d47;
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Dreaming Outloud', cursive;
     font-weight: 400;
 }
 
@@ -326,8 +370,8 @@ section {
     position: absolute;
     top: 10px;
     right: 10px;
-    width: 40px;
-    height: 40px;
+    width: 60px;
+    height: 60px;
     background: url('camomilla.png') no-repeat center;
     background-size: contain;
     opacity: 0.4;
@@ -339,8 +383,8 @@ section {
     position: absolute;
     bottom: 10px;
     left: 10px;
-    width: 35px;
-    height: 35px;
+    width: 52px;
+    height: 52px;
     background: url('camomilla.png') no-repeat center;
     background-size: contain;
     opacity: 0.3;
@@ -360,7 +404,7 @@ section {
 }
 
 .detail-card h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Adelia', 'Dreaming Outloud', cursive;
     font-size: 1.4rem;
     color: #4a5d47;
     margin-bottom: 1rem;
@@ -371,7 +415,7 @@ section {
 .detail-card p {
     color: #4a5d47;
     margin-bottom: 0.5rem;
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Dreaming Outloud', cursive;
     font-weight: 400;
 }
 
@@ -408,7 +452,7 @@ section {
     color: #4a5d47;
     margin-bottom: 2rem;
     line-height: 1.6;
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Dreaming Outloud', cursive;
     font-weight: 400;
 }
 
@@ -421,7 +465,7 @@ section {
 }
 
 .rsvp-btn {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Dreaming Outloud', cursive;
     padding: 1rem 2rem;
     border: 2px solid #4a5d47;
     background: #4a5d47;
@@ -453,7 +497,7 @@ section {
     background: rgba(248, 246, 243, 0.5);
     border-radius: 15px;
     border: 1px solid rgba(74, 93, 71, 0.2);
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Dreaming Outloud', cursive;
     font-weight: 400;
 }
 
@@ -473,13 +517,13 @@ section {
 .contact-info p {
     color: #4a5d47;
     margin-bottom: 0.5rem;
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Dreaming Outloud', cursive;
 }
 
 .email {
     color: #4a5d47 !important;
     font-style: italic;
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Dreaming Outloud', cursive;
     font-weight: 500;
 }
 
@@ -504,7 +548,7 @@ section {
     color: #4a5d47;
     font-style: italic;
     margin-bottom: 1rem;
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Dreaming Outloud', cursive;
     font-weight: 400;
 }
 

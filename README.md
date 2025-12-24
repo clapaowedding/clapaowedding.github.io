@@ -123,4 +123,4 @@ Creato con amore usando:
 
 *"Possano le stelle brillare sul vostro cammino"* ✨
 
-**Buon Matrimonio, Clara & Paolo!** 🌲💍🌲
+**Buon Matrimonio, Clara e Paolo!** 🌲💍🌲

@@ -2,7 +2,6 @@
 
 document.addEventListener('DOMContentLoaded', function() {
     // Initialize all animations and effects
-    initParticleEffects();
     initScrollAnimations();
     initTypewriterEffect();
     initMagicalCursor();
@@ -242,7 +241,7 @@ function initParallaxEffects() {
     
     function updateParallax() {
         const scrolled = window.pageYOffset;
-        const parallaxElements = document.querySelectorAll('.forest-overlay, .stars, .twinkling');
+        const parallaxElements = document.querySelectorAll('.forest-overlay');
         
         parallaxElements.forEach(element => {
             const speed = element.classList.contains('forest-overlay') ? 0.5 : 0.2;
